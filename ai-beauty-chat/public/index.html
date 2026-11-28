@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Лаванда — виртуальный помощник</title><link rel="stylesheet" href="/style.css"><script src="/chat.js" defer></script></head>
+<body>
+  <div class="shell">
+    <header class="brand"><a class="wordmark" href="/">лаванда<span>BEAUTY STUDIO</span></a><div class="brand-links"><span class="eyebrow">ПРОСТРАНСТВО КРАСОТЫ И ЗАБОТЫ</span><a class="admin-link" href="/admin/">Вход в админку</a></div></header>
+    <main class="experience">
+    <aside class="studio-note" aria-labelledby="intro-title">
+      <p class="eyebrow">ВАШЕ ВРЕМЯ ДЛЯ СЕБЯ</p>
+      <h1 id="intro-title">Красота начинается<br> с <em>внимания.</em></h1>
+      <p class="intro-copy">Мы рядом, чтобы помочь с выбором. Спросите об услугах, стоимости или о том, как нас найти.</p>
+      <div class="botanical" aria-hidden="true"><svg viewBox="0 0 280 270" fill="none"><ellipse cx="140" cy="141" rx="101" ry="111"/><path d="M132 258C156 194 135 133 171 51M121 247C125 204 102 159 91 107M142 220C177 187 191 150 221 132"/><path class="leaves" d="M158 96C133 94 130 75 137 64C155 66 164 78 158 96ZM163 81C164 59 179 50 191 55C189 72 177 83 163 81ZM149 125C125 120 121 105 127 94C144 98 155 109 149 125ZM154 112C159 91 175 85 186 92C181 107 169 116 154 112ZM144 156C124 150 119 135 125 125C141 130 149 140 144 156ZM148 143C155 124 171 120 181 129C173 143 161 148 148 143ZM111 174C93 175 79 165 80 153C98 149 111 160 111 174ZM105 153C111 136 105 120 94 118C84 133 90 148 105 153ZM180 177C175 161 180 146 193 145C202 159 195 172 180 177ZM194 158C196 139 208 132 221 137C218 152 206 161 194 158Z"/></svg></div>
+      <div class="note-bottom"><span class="small-flower" aria-hidden="true">✳</span><p>Немного заботы.<br>Много прекрасного.</p></div>
+    </aside>
+    <section class="chat-card" aria-labelledby="chat-title">
+      <header class="chat-heading"><div class="avatar" aria-hidden="true">✳</div><div><h2 id="chat-title">Beauty Studio «Лаванда»</h2><p>Виртуальный помощник</p></div><button id="reset" class="secondary" type="button">Новый диалог</button></header>
+      <div id="messages" class="messages" role="log" aria-label="Сообщения" aria-live="polite"></div>
+      <div class="composer-wrap"><p id="error" class="error" role="alert"></p><form id="chat-form"><label class="sr-only" for="message">Ваше сообщение</label><textarea id="message" rows="2" maxlength="2000" placeholder="О чём хотите узнать?" required></textarea><button id="send" type="submit">Отправить</button></form><p class="hint">Enter — отправить · Shift + Enter — новая строка</p></div>
+    </section>
+    </main>
+    <footer><span>С вниманием к вашей красоте</span><p>AI-помощник может ошибаться. Детали уточняйте в салоне.</p></footer>
+  </div>
+</body></html>

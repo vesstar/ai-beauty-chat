@@ -1,0 +1,29 @@
+# Environment variables; only an empty example may be published.
+.env
+.env.*
+!.env.example
+
+# Local credentials and secrets.
+secrets.json
+secrets.*.json
+credentials.json
+credentials.*.json
+.secrets/
+secrets/
+*.pem
+*.key
+
+# Dependencies and local deployment state.
+node_modules/
+.vercel/
+
+# Temporary files, backups and logs.
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "lavanda-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix ai-beauty-chat install",
+    "start": "npm --prefix ai-beauty-chat start",
+    "test": "npm --prefix ai-beauty-chat test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
