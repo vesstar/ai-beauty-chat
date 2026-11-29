@@ -1,4 +1,8 @@
 const storageKey = 'lavanda.messages';
+fetch('/api/runtime')
+  .then(response => response.ok ? response.json() : null)
+  .then(settings => { if (settings?.adminEnabled === true) document.querySelector('.admin-link').hidden = false; })
+  .catch(() => {});
 const greeting = { role: 'assistant', content: 'Здравствуйте! Я виртуальный помощник Beauty Studio «Лаванда». Чем могу помочь?' };
 const list = document.querySelector('#messages');
 const input = document.querySelector('#message');

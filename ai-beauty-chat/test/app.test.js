@@ -6,6 +6,8 @@ import path from 'node:path';
 
 test('API: авторизация, настройки, OpenAI и ограничения', async () => {
   const directory = await mkdtemp(path.join(tmpdir(), 'lavanda-test-'));
+  delete process.env.VERCEL;
+  process.env.OPENAI_API_KEY = 'unused-environment-key';
   process.env.CONFIG_DIR = directory;
   for (const name of ['business.json', 'ai.json']) await copyFile(new URL(`../config/${name}`, import.meta.url), path.join(directory, name));
   const config = await import('../src/config.js');
@@ -21,6 +23,9 @@ test('API: авторизация, настройки, OpenAI и огранич�
   try {
     assert.equal((await request('/')).status, 200);
     assert.equal((await request('/admin/')).status, 200);
+    assert.equal((await request('/admin/admin.js')).status, 200);
+    assert.equal((await request('/admin/admin.css')).status, 200);
+    assert.deepEqual(await (await request('/api/runtime')).json(), { adminEnabled: true });
     for (const [url, method] of [['/api/admin/config', 'GET'], ['/api/admin/config', 'PUT'], ['/api/admin/api-key', 'PUT'], ['/api/admin/logout', 'POST']]) assert.equal((await request(url, method)).status, 401);
     assert.equal((await request('/api/admin/login', 'POST', { password: 'wrong' })).status, 401);
     const login = await request('/api/admin/login', 'POST', { password: 'admin123' });

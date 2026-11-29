@@ -2,6 +2,7 @@ import { readFile, writeFile, rename, mkdir, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { isVercel } from './runtime.js';
 
 const directory = process.env.CONFIG_DIR || fileURLToPath(new URL('../config/', import.meta.url));
 async function readJson(name) {
@@ -12,6 +13,7 @@ async function readJson(name) {
   }
 }
 async function writeJson(name, value) {
+  if (isVercel) throw new Error('Настройки Vercel доступны только для чтения.');
   const temporary = path.join(directory, `${name}.${randomUUID()}.tmp`);
   try {
     await writeFile(temporary, JSON.stringify(value, null, 2) + '\n', { encoding: 'utf8', mode: 0o600 });
@@ -23,6 +25,7 @@ async function writeJson(name, value) {
   }
 }
 export async function ensureSecrets() {
+  if (isVercel) return;
   await mkdir(directory, { recursive: true });
   try {
     await writeFile(path.join(directory, 'secrets.json'), JSON.stringify({ openaiApiKey: '', adminPassword: 'admin123' }, null, 2), { encoding: 'utf8', flag: 'wx', mode: 0o600 });
@@ -33,7 +36,10 @@ export async function ensureSecrets() {
 export const readBusinessConfig = () => readJson('business.json');
 export const saveBusinessConfig = value => writeJson('business.json', value);
 export const readAiConfig = () => readJson('ai.json');
-export const readSecrets = () => readJson('secrets.json');
+export function readSecrets() {
+  if (isVercel) throw new Error('Локальные секреты недоступны на Vercel.');
+  return readJson('secrets.json');
+}
 // Сериализация не дает параллельным сохранениям перезаписать изменения.
 let secretWrite = Promise.resolve();
 export function saveApiKey(apiKey) {

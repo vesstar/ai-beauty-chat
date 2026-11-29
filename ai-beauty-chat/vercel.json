@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "functions": {
+    "server.js": {
+      "maxDuration": 60,
+      "includeFiles": "config/{ai,business}.json",
+      "excludeFiles": "{admin/**,test/**,config/secrets*.json}"
+    }
+  }
+}

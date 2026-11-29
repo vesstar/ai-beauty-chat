@@ -1,15 +1,19 @@
 import OpenAI from 'openai';
 import { readSecrets, readAiConfig, readBusinessConfig } from './config.js';
 import { buildPrompt } from './prompt.js';
+import { isVercel } from './runtime.js';
 
 export async function getReply(messages) {
-  const [secrets, ai, business] = await Promise.all([readSecrets(), readAiConfig(), readBusinessConfig()]);
-  if (!secrets.openaiApiKey) {
+  const [apiKey, ai, business] = await Promise.all([
+    isVercel ? Promise.resolve(process.env.OPENAI_API_KEY?.trim()) : readSecrets().then(secrets => secrets.openaiApiKey),
+    readAiConfig(), readBusinessConfig()
+  ]);
+  if (!apiKey) {
     const error = new Error('OpenAI API-ключ не настроен');
     error.code = 'KEY_MISSING';
     throw error;
   }
-  const client = new OpenAI({ apiKey: secrets.openaiApiKey, timeout: 30000, maxRetries: 0 });
+  const client = new OpenAI({ apiKey, timeout: 30000, maxRetries: 0 });
   const response = await client.responses.create({
     model: ai.model,
     instructions: buildPrompt(business),
