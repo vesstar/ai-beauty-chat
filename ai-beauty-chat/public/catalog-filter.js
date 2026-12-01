@@ -9,6 +9,6 @@ export function filterServices(services, search = '', underBudget = false) {
   const query = search.trim().toLocaleLowerCase('ru');
   return services.filter(service =>
     service.name.toLocaleLowerCase('ru').includes(query) &&
-    (!underBudget || startingPrice(service.price) < 2000)
+    (!underBudget || startingPrice(service.price) <= 2000)
   );
 }
