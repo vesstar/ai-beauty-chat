@@ -17,6 +17,10 @@ app.use((req, res, next) => {
   if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
   next();
 });
+app.get('/api/services', async (req, res) => {
+  const business = await readBusinessConfig();
+  res.json({ services: business.services.map(({ name, price }) => ({ name, price })) });
+});
 app.get('/api/runtime', (req, res) => res.json({ adminEnabled: !isVercel }));
 if (isVercel) {
   app.use(['/admin', '/api/admin', '/public/admin'], (req, res) => res.status(404).json({ error: 'Страница не найдена.' }));
